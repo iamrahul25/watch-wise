@@ -3342,6 +3342,133 @@ def orbit_preview_images(base, drawables, paths):
         out.resize((SIZE, SIZE), Image.LANCZOS).save(os.path.join(d, "preview.png"), optimize=True)
 
 
+# ---------------------------------------------------------------- Particle Sphere
+#
+# A sphere of 8700 travelling dots with the time and date over it, from a Three.js design.
+# The dots are rendered by tools/particle_sphere.py into animated pictures: an idle loop, and
+# one picture per tap effect, which covers the loop while it plays.
+
+PS_ACCENTS = [("white", "FFFFFF")]
+PS_ASSETS = os.path.join(ROOT, "shared", "src", "main", "assets", "particles")
+PS_TIME, PS_DATE = 63, 16.2  # text sizes (14 and 3.6 % of the screen)
+PS_TIME_BASE, PS_DATE_BASE = 236.7, 266.8  # text baselines
+PS_DATE_ALPHA = 0xB3  # 70 %
+# The watch draws the line twice (one glow each), so each copy is fainter to add up to 70 %.
+PS_DATE_COPY_ALPHA = 0x73
+PS_HIT = (225, 225)  # where the shockwave starts: the front of the sphere
+# A watch face cannot count taps, and only the topmost animated picture under a finger starts.
+# So the effect on top changes with the clock, in turn, every PS_TURN seconds. A layer stays
+# for PS_GRACE seconds after its turn, under the newer ones, so an effect started late in the
+# turn still finishes. (Only one tapped in the last moments of a minute is cut short.)
+PS_TURN, PS_GRACE = 4, 3
+
+
+def particle_sphere():
+    import particle_sphere as ps
+    face = "particlesphere"
+    base = os.path.join(ROOT, "watchfaces", face, "src")
+    res = os.path.join(base, "main", "res")
+    fdir = os.path.join(res, "font")
+    light = Font("roboto.ttf", fdir, "roboto_light", {"wght": 250})  # as thin as the design's Segoe UI Light
+    regular = Font("roboto.ttf", fdir, "roboto_regular", {"wght": 360})
+    drawables = os.path.join(res, "drawable-nodpi")
+    os.makedirs(drawables, exist_ok=True)
+    os.makedirs(PS_ASSETS, exist_ok=True)
+
+    def picture(name, frames, fps, repeat):
+        """Writes the frames as an animated picture; returns its part and where it sits.
+
+        The loop is cut to its lit area. Tap effects keep the whole screen, which is also
+        the area that can be tapped."""
+        box = ps.bounds(frames) if repeat else (0, 0, SIZE, SIZE)
+        cut = [f.crop(box).convert("RGB") for f in frames]
+        cut[0].save(os.path.join(drawables, f"{name}.webp"), save_all=True, append_images=cut[1:],
+                    duration=round(1000 / fps), loop=0 if repeat else 1, lossless=True, quality=100, method=6)
+        play = ('play="ON_VISIBLE" repeat="TRUE" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME"'
+                if repeat else 'play="TAP" repeat="FALSE" beforePlaying="HIDE" afterPlaying="HIDE"')
+        w, h = cut[0].size
+        print(f"[particles] {name}: {w} x {h}, {len(cut)} frames")
+        return f"""<PartAnimatedImage x="{box[0]}" y="{box[1]}" width="{w}" height="{h}">
+  <AnimationController {play}/>
+  <AnimatedImage resource="{name}" format="WEBP"/>
+</PartAnimatedImage>""", box
+
+    loop = ps.loop_frames()
+    idle, box = picture("particle_loop", loop, ps.FPS, True)
+    for k, frame in enumerate(loop):  # the apps' previews play the same loop
+        frame.crop(box).save(os.path.join(PS_ASSETS, f"loop_{k:02d}.webp"), lossless=True, quality=100, method=6)
+    effects = [picture(f"particle_{name}", ps.effect_frames(name, PS_HIT), ps.EFFECT_FPS, False)[0]
+               for name in ps.EFFECTS]
+    # One layer per turn, later turns on top.
+    taps = [condition(f"turn{turn}",
+                      f"[SECOND] >= {turn * PS_TURN} && [SECOND] < {(turn + 1) * PS_TURN + PS_GRACE}",
+                      effects[turn % len(effects)])
+            for turn in range(60 // PS_TURN)]
+
+    def line(baseline, font, size, color, body, letter_spacing=None):
+        """A centred line with the design's black glow behind it."""
+        top = baseline - font.asc / font.upm * size
+        spacing = f' letterSpacing="{fmt(letter_spacing)}"' if letter_spacing else ""
+
+        def part(inner):
+            return f"""<PartText x="0" y="{ifmt(top)}" width="{SIZE}" height="{ifmt(font.line_h(size) + 2)}">
+  <Text align="CENTER">
+    <Font family="{font.name}" size="{fmt(size)}" color="{color}"{spacing}>{inner}</Font>
+  </Text>
+</PartText>"""
+        # Wide faint glow, then a tight one with the text itself.
+        return [part(f'<OutGlow color="#ff000000" radius="11">{body}</OutGlow>'),
+                part(f'<OutGlow color="#ff000000" radius="4.5">{body}</OutGlow>')]
+
+    def clock(hour_format, hour):
+        return line(PS_TIME_BASE, light, PS_TIME, "#ffffffff", template(hour_format + ":%s", hour, "[MINUTE_Z]"))
+
+    time_parts = condition(f"h24_{next(_time_ids)}", "[IS_24_HOUR_MODE]",
+                           "\n".join(clock("%s", "[HOUR_0_23_Z]")),
+                           "\n".join(clock("%d", "[HOUR_1_12]")))
+    date = line(PS_DATE_BASE, regular, PS_DATE, argb("ffffff", PS_DATE_COPY_ALPHA),
+                "<Upper>" + template("%s, %s %d", "[DAY_OF_WEEK_S]", "[MONTH_S]", "[DAY]") + "</Upper>",
+                letter_spacing=0.25)
+    scene = [
+        # Always-on keeps only the dimmed time and date.
+        group("sphere", [idle, *taps], ambient_alpha=0),
+        group("clock", [time_parts, *date], ambient_alpha=220),
+    ]
+    particle_preview_images(base, res, loop[0])
+    write_module(face, "Particle Sphere", PS_ACCENTS, scene, res, base, user_config=False, editable=False)
+
+
+def particle_preview_images(base, res, frame):
+    """Preview at TUE, DEC 1, 10:08."""
+    from PIL import ImageFilter, ImageFont
+    ss = 3
+    big = frame.convert("RGBA").resize((SIZE * ss, SIZE * ss), Image.LANCZOS)
+    words = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    dr = ImageDraw.Draw(words)
+    for s, weight, size, base_y, alpha, spacing in (
+            ("10:08", "light", PS_TIME, PS_TIME_BASE, 255, 0),
+            ("TUE, DEC 1", "regular", PS_DATE, PS_DATE_BASE, PS_DATE_ALPHA, 0.25)):
+        font = ImageFont.truetype(os.path.join(res, "font", f"roboto_{weight}.ttf"), round(size * ss))
+        total = sum(font.getlength(c) for c in s) + spacing * size * ss * (len(s) - 1)
+        left = CX * ss - total / 2
+        for c in s:
+            dr.text((left, base_y * ss), c, font=font, fill=(255, 255, 255, alpha), anchor="ls")
+            left += font.getlength(c) + spacing * size * ss
+    for blur in (11.25, 4.5):
+        shadow = Image.new("RGBA", big.size, (0, 0, 0, 0))
+        shadow.putalpha(words.getchannel("A").filter(ImageFilter.GaussianBlur(blur * ss / 2)))
+        big.alpha_composite(shadow)
+    big.alpha_composite(words)
+    mask = Image.new("L", big.size, 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, big.width - 1, big.height - 1], fill=255)
+    out = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    out.paste(big, (0, 0), mask)
+    for name, _ in PS_ACCENTS:
+        d = os.path.join(base, name, "res", "drawable-nodpi")
+        os.makedirs(d, exist_ok=True)
+        out.resize((SIZE, SIZE), Image.LANCZOS).save(os.path.join(d, "preview.png"), optimize=True)
+
+
 # ---------------------------------------------------------------- module files
 
 def write_module(face, title, accents, scene, res, base, user_config=True, extra="", editable=True,
@@ -3396,3 +3523,4 @@ if __name__ == "__main__":
     space_terminal()
     retro_pixel()
     orbit()
+    particle_sphere()

@@ -73,6 +73,17 @@ enum class WatchFace(
         usesSensors = false,
         animated = true,
     ),
+    PARTICLE_SPHERE(
+        id = "particle_sphere",
+        pushName = "particlesphere",
+        title = "Particle Sphere",
+        tagline = "Tap for effects",
+        category = FaceCategory.BOLD,
+        // One look: the animation is pre-drawn in white.
+        accents = listOf(accent("white", 0xFFFFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
     DOT_MATRIX(
         id = "dot_matrix",
         pushName = "dotmatrix",
@@ -244,6 +255,7 @@ enum class WatchFace(
         JAVA -> JavaPainter(assets)
         SQL -> SqlPainter(assets)
         ORBIT -> OrbitPainter(assets)
+        PARTICLE_SPHERE -> ParticleSpherePainter(assets)
         SPACE_TERMINAL -> SpaceTerminalPainter(assets)
         RETRO_PIXEL -> RetroPixelPainter(assets)
     }

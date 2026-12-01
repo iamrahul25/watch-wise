@@ -81,6 +81,7 @@ private val WatchFace.about: String
         WatchFace.JAVA -> "Your watch as a Java class, in bold IDE colours."
         WatchFace.SQL -> "A query for the time, answered as a bold result table."
         WatchFace.ORBIT -> "Rings of hours, minutes and seconds turning around the date."
+        WatchFace.PARTICLE_SPHERE -> "A living sphere of particles. Tap for a shockwave, supernova or vortex."
         WatchFace.SPACE_TERMINAL -> "A pixel astronaut on a moon, beside a terminal column of readings."
         WatchFace.RETRO_PIXEL -> "A pixel night over the city, watched from a rooftop with a cat."
     }
@@ -99,6 +100,7 @@ private val WatchFace.readings: List<String>
         WatchFace.JAVA -> listOf("Day", "Steps", "Heart rate", "Battery")
         WatchFace.SQL -> listOf("Day", "Steps", "Heart rate")
         WatchFace.ORBIT -> listOf("Day", "Date", "Month", "Seconds")
+        WatchFace.PARTICLE_SPHERE -> listOf("Animated", "Tap effects", "Date")
         WatchFace.SPACE_TERMINAL -> listOf("Date", "Weather", "Battery", "Heart rate", "Steps")
         WatchFace.RETRO_PIXEL -> listOf("Date", "Seconds", "Battery", "Heart rate", "Steps")
     }

@@ -63,6 +63,7 @@ WATCH_FACES = {
     "spaceterminal": ("Space Terminal", ["violet", "cyan", "amber", "mint"]),
     "orbit": ("Orbit", ["orange", "blue", "lime", "white"]),
     "retropixel": ("Retro Pixel", ["violet", "blue", "sunset", "teal"]),
+    "particlesphere": ("Particle Sphere", ["white"]),
 }
 
 
