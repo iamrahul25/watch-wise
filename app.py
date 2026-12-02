@@ -64,6 +64,11 @@ WATCH_FACES = {
     "orbit": ("Orbit", ["orange", "blue", "lime", "white"]),
     "retropixel": ("Retro Pixel", ["violet", "blue", "sunset", "teal"]),
     "particlesphere": ("Particle Sphere", ["white"]),
+    "activityrings": ("Activity Rings", ["neon", "sunset", "ocean", "candy"]),
+    "solarday": ("Solar Day", ["amber", "coral", "lime", "sky"]),
+    "weathersky": ("Weather Sky", ["sky"]),
+    "moonphase": ("Moon Phase", ["silver", "gold", "blue", "rose"]),
+    "analog": ("Classic Analog", ["gold", "red", "blue", "silver"]),
 }
 
 

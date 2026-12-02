@@ -12,6 +12,10 @@ enum class FaceCategory(val title: String, val blurb: String) {
     PIXEL_ART("Pixel Art", "Little worlds, drawn pixel by pixel"),
     DEVELOPER("Developer", "Terminals, code and commits"),
     BOLD("Bold", "Big digits you read at a glance"),
+    ANIMATED("Animated", "Motion to watch, effects to tap"),
+    ANALOG("Analog", "Hands on a classic dial"),
+    SKY("Sky", "Sun, moon and weather"),
+    RETRO("Retro", "Gadgets from another decade"),
     PHOTO("Photo", "A picture behind the time"),
     ;
 
@@ -78,7 +82,7 @@ enum class WatchFace(
         pushName = "particlesphere",
         title = "Particle Sphere",
         tagline = "Tap for effects",
-        category = FaceCategory.BOLD,
+        category = FaceCategory.ANIMATED,
         // One look: the animation is pre-drawn in white.
         accents = listOf(accent("white", 0xFFFFFF)),
         usesSensors = false,
@@ -240,7 +244,72 @@ enum class WatchFace(
         ),
         usesSensors = true,
         animated = true,
-    );
+    ),
+    CLASSIC_ANALOG(
+        id = "classic_analog",
+        pushName = "analog",
+        title = "Classic Analog",
+        tagline = "Sweeping hands",
+        category = FaceCategory.ANALOG,
+        // Second hand and weekday colour.
+        accents = listOf(
+            accent("gold", 0xD4A857), accent("red", 0xFF4B3E),
+            accent("blue", 0x4FA8FF), accent("silver", 0xC8CCD2),
+        ),
+        usesSensors = false,
+    ),
+    MOON_PHASE(
+        id = "moon_phase",
+        pushName = "moonphase",
+        title = "Moon Phase",
+        tagline = "Tonight's moon",
+        category = FaceCategory.SKY,
+        // Glow and phase name colour.
+        accents = listOf(
+            accent("silver", 0xDDE3EA), accent("gold", 0xF2C46D),
+            accent("blue", 0x8FB8FF), accent("rose", 0xF2A7B8),
+        ),
+        usesSensors = false,
+    ),
+    WEATHER_SKY(
+        id = "weather_sky",
+        pushName = "weathersky",
+        title = "Weather Sky",
+        tagline = "The sky outside",
+        category = FaceCategory.SKY,
+        // One look: the sky follows the weather.
+        accents = listOf(
+            accent("sky", 0x7FC8FF),
+        ),
+        usesSensors = false,
+    ),
+    SOLAR_DAY(
+        id = "solar_day",
+        pushName = "solarday",
+        title = "Solar Day",
+        tagline = "Daylight ring",
+        category = FaceCategory.SKY,
+        // Daylight colour.
+        accents = listOf(
+            accent("amber", 0xFFB23E), accent("coral", 0xFF7A5C),
+            accent("lime", 0xC6E85A), accent("sky", 0x5CC8FF),
+        ),
+        usesSensors = false,
+    ),
+    ACTIVITY_RINGS(
+        id = "activity_rings",
+        pushName = "activityrings",
+        title = "Activity Rings",
+        tagline = "Glowing rings",
+        category = FaceCategory.BOLD,
+        // First colour of each three-colour set.
+        accents = listOf(
+            accent("neon", 0xFF2D6F), accent("sunset", 0xFF5A36),
+            accent("ocean", 0x2F7BFF), accent("candy", 0xC86BFF),
+        ),
+        usesSensors = true,
+    ),
+    ;
 
     fun createPainter(assets: AssetManager): FacePainter = when (this) {
         MONO_STACK -> MonoStackPainter(assets)
@@ -256,6 +325,11 @@ enum class WatchFace(
         SQL -> SqlPainter(assets)
         ORBIT -> OrbitPainter(assets)
         PARTICLE_SPHERE -> ParticleSpherePainter(assets)
+        ACTIVITY_RINGS -> ActivityRingsPainter(assets)
+        SOLAR_DAY -> SolarDayPainter(assets)
+        WEATHER_SKY -> WeatherSkyPainter(assets)
+        MOON_PHASE -> MoonPhasePainter(assets)
+        CLASSIC_ANALOG -> AnalogPainter(assets)
         SPACE_TERMINAL -> SpaceTerminalPainter(assets)
         RETRO_PIXEL -> RetroPixelPainter(assets)
     }

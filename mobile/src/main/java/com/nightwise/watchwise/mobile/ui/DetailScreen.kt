@@ -81,6 +81,11 @@ private val WatchFace.about: String
         WatchFace.JAVA -> "Your watch as a Java class, in bold IDE colours."
         WatchFace.SQL -> "A query for the time, answered as a bold result table."
         WatchFace.ORBIT -> "Rings of hours, minutes and seconds turning around the date."
+        WatchFace.CLASSIC_ANALOG -> "A clean dial with gliding hands, a date window and a sweeping second hand."
+        WatchFace.MOON_PHASE -> "Tonight's moon, in its real phase, over a quiet star field."
+        WatchFace.WEATHER_SKY -> "A landscape that follows your weather, from sunshine and stars to rain, snow and lightning."
+        WatchFace.SOLAR_DAY -> "Your day as a 24-hour ring, with the sun travelling round it and the next sunrise or sunset."
+        WatchFace.ACTIVITY_RINGS -> "Glowing rings for your steps, heart rate and battery around the time."
         WatchFace.PARTICLE_SPHERE -> "A living sphere of particles. Tap for a shockwave, supernova or vortex."
         WatchFace.SPACE_TERMINAL -> "A pixel astronaut on a moon, beside a terminal column of readings."
         WatchFace.RETRO_PIXEL -> "A pixel night over the city, watched from a rooftop with a cat."
@@ -100,6 +105,11 @@ private val WatchFace.readings: List<String>
         WatchFace.JAVA -> listOf("Day", "Steps", "Heart rate", "Battery")
         WatchFace.SQL -> listOf("Day", "Steps", "Heart rate")
         WatchFace.ORBIT -> listOf("Day", "Date", "Month", "Seconds")
+        WatchFace.CLASSIC_ANALOG -> listOf("Day", "Date", "Seconds")
+        WatchFace.MOON_PHASE -> listOf("Moon phase", "Day of cycle", "Date")
+        WatchFace.WEATHER_SKY -> listOf("Weather", "Temperature", "Date")
+        WatchFace.SOLAR_DAY -> listOf("Daylight ring", "Sunrise / sunset", "Date")
+        WatchFace.ACTIVITY_RINGS -> listOf("Steps", "Heart rate", "Battery", "Date")
         WatchFace.PARTICLE_SPHERE -> listOf("Animated", "Tap effects", "Date")
         WatchFace.SPACE_TERMINAL -> listOf("Date", "Weather", "Battery", "Heart rate", "Steps")
         WatchFace.RETRO_PIXEL -> listOf("Date", "Seconds", "Battery", "Heart rate", "Steps")

@@ -130,6 +130,11 @@ val watchFaceModules = mapOf(
     "orbit" to listOf("orange", "blue", "lime", "white"),
     "retropixel" to listOf("violet", "blue", "sunset", "teal"),
     "particlesphere" to listOf("white"),
+    "activityrings" to listOf("neon", "sunset", "ocean", "candy"),
+    "solarday" to listOf("amber", "coral", "lime", "sky"),
+    "weathersky" to listOf("sky"),
+    "moonphase" to listOf("silver", "gold", "blue", "rose"),
+    "analog" to listOf("gold", "red", "blue", "silver"),
 )
 
 val bundleWatchFaces = tasks.register<BundleWatchFacesTask>("bundleWatchFaces") {
