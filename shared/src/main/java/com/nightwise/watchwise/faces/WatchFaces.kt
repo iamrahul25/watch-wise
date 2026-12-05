@@ -309,6 +309,380 @@ enum class WatchFace(
         ),
         usesSensors = true,
     ),
+    TURBO_C(
+        id = "turbo_c",
+        pushName = "turboc",
+        title = "Turbo C",
+        tagline = "DOS editor",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    BIOS(
+        id = "bios",
+        pushName = "bios",
+        title = "BIOS Setup",
+        tagline = "Setup utility",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CLAUDE_CODE(
+        id = "claude_code",
+        pushName = "claude",
+        title = "Claude Code",
+        tagline = "Terminal mascot",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CLAUDE_DETAILED(
+        id = "claude_detailed",
+        pushName = "claudedetail",
+        title = "Claude Detailed",
+        tagline = "Terminal, in full",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CLAUDE_BUDDY(
+        id = "claude_buddy",
+        pushName = "claudebuddy",
+        title = "Claude Buddy",
+        tagline = "Pixel friend",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    BLUE_SCREEN(
+        id = "blue_screen",
+        pushName = "bluescreen",
+        title = "Blue Screen",
+        tagline = "Restart required",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    WINDOWS_XP(
+        id = "windows_xp",
+        pushName = "windowsxp",
+        title = "Windows XP",
+        tagline = "Green hills",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    WINDOWS_7(
+        id = "windows_7",
+        pushName = "windows7",
+        title = "Windows 7",
+        tagline = "Aero glass",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    WINDOWS_8(
+        id = "windows_8",
+        pushName = "windows8",
+        title = "Windows 8.1",
+        tagline = "Live tiles",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    SIMPLE(
+        id = "simple",
+        pushName = "simple",
+        title = "Simple",
+        tagline = "Huge time",
+        category = FaceCategory.BOLD,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CHATGPT(
+        id = "chatgpt",
+        pushName = "chatgpt",
+        title = "ChatGPT",
+        tagline = "Ask the time",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    VS_CODE(
+        id = "vs_code",
+        pushName = "vscode",
+        title = "VS Code",
+        tagline = "Editor",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    TIMEWISE(
+        id = "timewise",
+        pushName = "timewise",
+        title = "Timewise",
+        tagline = "Field watch",
+        category = FaceCategory.ANALOG,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    TIMEWISE_DARK(
+        id = "timewise_dark",
+        pushName = "timewisedark",
+        title = "Timewise Dark",
+        tagline = "Contour dial",
+        category = FaceCategory.ANALOG,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    DUSK(
+        id = "dusk",
+        pushName = "dusk",
+        title = "Dusk",
+        tagline = "Edge of shadow",
+        category = FaceCategory.ANALOG,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    SIGNAL(
+        id = "signal",
+        pushName = "signalface",
+        title = "Signal",
+        tagline = "Orange dots",
+        category = FaceCategory.BOLD,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    SIGNAL_DARK(
+        id = "signal_dark",
+        pushName = "signaldark",
+        title = "Signal Dark",
+        tagline = "Orange on black",
+        category = FaceCategory.BOLD,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    TURBO_C_DETAILED(
+        id = "turbo_c_detailed",
+        pushName = "turbocdetail",
+        title = "Turbo C++ Detailed",
+        tagline = "Compiler stats",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    NIXIE(
+        id = "nixie",
+        pushName = "nixie",
+        title = "Nixie Tubes",
+        tagline = "Glowing tubes",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    GREEN_LCD(
+        id = "green_lcd",
+        pushName = "greenlcd",
+        title = "Green LCD",
+        tagline = "Pocket phone screen",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CASIO_DIGITAL(
+        id = "casio_digital",
+        pushName = "casio",
+        title = "Casio Digital",
+        tagline = "Illuminator LCD",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CASIO_WORLD(
+        id = "casio_world",
+        pushName = "casioworld",
+        title = "Casio World Time",
+        tagline = "World time dial",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    EXCEL(
+        id = "excel",
+        pushName = "excel",
+        title = "Excel",
+        tagline = "Time in cells",
+        category = FaceCategory.DEVELOPER,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    SNAKE(
+        id = "snake",
+        pushName = "snake",
+        title = "Snake",
+        tagline = "Seconds that eat",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    PAC_MAN(
+        id = "pac_man",
+        pushName = "pacman",
+        title = "Pac-Man",
+        tagline = "Arcade seconds",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    CHRISTMAS(
+        id = "christmas",
+        pushName = "christmas",
+        title = "Christmas",
+        tagline = "Snow and lights",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    LOFI(
+        id = "lofi",
+        pushName = "lofi",
+        title = "Lofi",
+        tagline = "Bench at dusk",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    NOKIA(
+        id = "nokia",
+        pushName = "nokia",
+        title = "Nokia",
+        tagline = "Connecting hands",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    STARLIT(
+        id = "starlit",
+        pushName = "starlit",
+        title = "Starlit",
+        tagline = "A flower under the stars",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    DOT_PILLS(
+        id = "dot_pills",
+        pushName = "dotpills",
+        title = "Dot Matrix Pills",
+        tagline = "Glowing dot readouts",
+        category = FaceCategory.BOLD,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    MECHANICAL(
+        id = "mechanical",
+        pushName = "mechanical",
+        title = "Mechanical",
+        tagline = "Open gear train",
+        category = FaceCategory.ANALOG,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = true,
+        animated = true,
+    ),
+    TOURBILLON(
+        id = "tourbillon",
+        pushName = "tourbillon",
+        title = "Tourbillon",
+        tagline = "Rose gold escapement",
+        category = FaceCategory.ANALOG,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    CYLINDER(
+        id = "cylinder",
+        pushName = "cylinder",
+        title = "Cylinder",
+        tagline = "Rolling gold drums",
+        category = FaceCategory.RETRO,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
+    MANDALA(
+        id = "mandala",
+        pushName = "mandala",
+        title = "Mandala",
+        tagline = "Turning silver rings",
+        category = FaceCategory.ANIMATED,
+        // One look, as designed.
+        accents = listOf(accent("classic", 0x55FFFF)),
+        usesSensors = false,
+        animated = true,
+    ),
     ;
 
     fun createPainter(assets: AssetManager): FacePainter = when (this) {
@@ -332,6 +706,7 @@ enum class WatchFace(
         CLASSIC_ANALOG -> AnalogPainter(assets)
         SPACE_TERMINAL -> SpaceTerminalPainter(assets)
         RETRO_PIXEL -> RetroPixelPainter(assets)
+        TURBO_C, BIOS, CLAUDE_CODE, CLAUDE_DETAILED, CLAUDE_BUDDY, BLUE_SCREEN, WINDOWS_XP, WINDOWS_7, WINDOWS_8, SIMPLE, CHATGPT, VS_CODE, TIMEWISE, TIMEWISE_DARK, DUSK, SIGNAL, SIGNAL_DARK, TURBO_C_DETAILED, NIXIE, GREEN_LCD, CASIO_DIGITAL, CASIO_WORLD, EXCEL, SNAKE, PAC_MAN, CHRISTMAS, LOFI, NOKIA, STARLIT, DOT_PILLS, MECHANICAL, TOURBILLON, CYLINDER, MANDALA -> HtmlFacePainter(assets, pushName)
     }
 
     /** What the user picks between: "accent" colours or "picture"s. */

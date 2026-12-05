@@ -89,6 +89,40 @@ private val WatchFace.about: String
         WatchFace.PARTICLE_SPHERE -> "A living sphere of particles. Tap for a shockwave, supernova or vortex."
         WatchFace.SPACE_TERMINAL -> "A pixel astronaut on a moon, beside a terminal column of readings."
         WatchFace.RETRO_PIXEL -> "A pixel night over the city, watched from a rooftop with a cat."
+        WatchFace.TURBO_C -> "A blue DOS editor that keeps compiling the time, with your readings written as code."
+        WatchFace.BIOS -> "An old setup utility showing the time, date and readings as settings."
+        WatchFace.CLAUDE_CODE -> "A terminal with a lively pixel mascot, your steps and heart rate written as tool calls."
+        WatchFace.CLAUDE_DETAILED -> "The Claude terminal with more to read: step goal, heart rate, distance and battery."
+        WatchFace.CLAUDE_BUDDY -> "An orange pixel creature that looks around, checks its watch and hops above the time."
+        WatchFace.BLUE_SCREEN -> "A blue error screen that reports your steps, heart rate and battery beside a QR code."
+        WatchFace.WINDOWS_XP -> "Green hills, a Luna window with your readings, a blocky goal bar and the taskbar."
+        WatchFace.WINDOWS_7 -> "A glassy blue desktop with your readings in an Aero window."
+        WatchFace.WINDOWS_8 -> "A Start screen of flat tiles for the time, date, steps, heart rate and battery."
+        WatchFace.SIMPLE -> "A huge time on black with four colourful readouts around it."
+        WatchFace.CHATGPT -> "A chat that answers with the time, date and how far you've walked."
+        WatchFace.VS_CODE -> "Your readings as constants in a dark code editor, with the goal in its terminal."
+        WatchFace.TIMEWISE -> "A cream field-watch dial in a steel case, with battery, day and date beside lumed hands."
+        WatchFace.TIMEWISE_DARK -> "The field watch on black, with contour lines across the lower dial."
+        WatchFace.DUSK -> "The hour is the sharp edge of a shadow; a single steel hand shows the minutes."
+        WatchFace.SIGNAL -> "Warm paper, big digits and moving line icons for steps, heart and battery."
+        WatchFace.SIGNAL_DARK -> "Signal on near-black: big digits and moving line icons."
+        WatchFace.TURBO_C_DETAILED -> "The Turbo C++ compiling box with today's steps, calories, distance, heart rate, goal and power."
+        WatchFace.NIXIE -> "Four glowing nixie tubes on a brass rail, with date, steps, heart rate, power and goal below."
+        WatchFace.GREEN_LCD -> "A chunky green pixel screen in the style of old phones and handhelds, with a beating heart."
+        WatchFace.CASIO_DIGITAL -> "A classic digital watch with ghost segments and a backlight that comes on now and then."
+        WatchFace.CASIO_WORLD -> "A world-time digital watch with a small hand dial, a blinking map and a big LCD time."
+        WatchFace.EXCEL -> "Your readings laid out in a spreadsheet, with a data bar for the goal and a steps column."
+        WatchFace.SNAKE -> "A snake laps the dial once a minute, eating a fruit every five seconds and growing as it goes."
+        WatchFace.PAC_MAN -> "Pac-Man eats one dot a second round a neon maze while four ghosts give chase."
+        WatchFace.CHRISTMAS -> "Snow drifts over a lit tree, bulbs round the edge count the seconds, and the days to Christmas count down."
+        WatchFace.LOFI -> "A couple share earphones on a bench above the city, with drifting clouds, twinkling stars and floating notes."
+        WatchFace.NOKIA -> "A glowing green phone screen with the start-up logo and slanted segment digits."
+        WatchFace.STARLIT -> "A boy hides a flower behind his back while stars twinkle, hearts rise and fireflies drift around the bench."
+        WatchFace.DOT_PILLS -> "A large glowing time over a dotted seconds track, with a beating heart pill, a steps pill that fills with your goal, distance and battery."
+        WatchFace.MECHANICAL -> "An open-worked dial where the gear train steps twice a second beside a swinging balance wheel, with day and date, steps, heart rate and battery."
+        WatchFace.TOURBILLON -> "A rose gold skeleton watch with turning gears and a rotating tourbillon cage under lance hands."
+        WatchFace.CYLINDER -> "The time rolls past on gold drums, surrounded by turning gears, a balance wheel, a guilloche disc and a small seconds dial."
+        WatchFace.MANDALA -> "Rings of silver filigree turn against each other while a pulse of light runs outwards around a quiet centre."
     }
 
 private val WatchFace.readings: List<String>
@@ -113,6 +147,40 @@ private val WatchFace.readings: List<String>
         WatchFace.PARTICLE_SPHERE -> listOf("Animated", "Tap effects", "Date")
         WatchFace.SPACE_TERMINAL -> listOf("Date", "Weather", "Battery", "Heart rate", "Steps")
         WatchFace.RETRO_PIXEL -> listOf("Date", "Seconds", "Battery", "Heart rate", "Steps")
+        WatchFace.TURBO_C -> listOf("Date", "Steps", "Heart rate")
+        WatchFace.BIOS -> listOf("Date", "Seconds", "Steps", "Heart rate", "Battery")
+        WatchFace.CLAUDE_CODE -> listOf("Animated", "Date", "Steps", "Heart rate", "Seconds")
+        WatchFace.CLAUDE_DETAILED -> listOf("Animated", "Steps", "Step goal", "Heart rate", "Distance", "Battery")
+        WatchFace.CLAUDE_BUDDY -> listOf("Animated", "Date", "Steps", "Heart rate", "Battery")
+        WatchFace.BLUE_SCREEN -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.WINDOWS_XP -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.WINDOWS_7 -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.WINDOWS_8 -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.SIMPLE -> listOf("Weather", "Battery", "Heart rate", "Steps")
+        WatchFace.CHATGPT -> listOf("Date", "Steps", "Step goal", "Heart rate", "Battery")
+        WatchFace.VS_CODE -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.TIMEWISE -> listOf("Date", "Battery", "Seconds")
+        WatchFace.TIMEWISE_DARK -> listOf("Date", "Battery", "Seconds")
+        WatchFace.DUSK -> listOf("Hour shadow", "Minute hand")
+        WatchFace.SIGNAL -> listOf("Animated", "Date", "Steps", "Heart rate", "Battery", "Seconds")
+        WatchFace.SIGNAL_DARK -> listOf("Animated", "Date", "Steps", "Heart rate", "Battery", "Seconds")
+        WatchFace.TURBO_C_DETAILED -> listOf("Date", "Steps", "Calories", "Distance", "Heart rate", "Step goal", "Battery")
+        WatchFace.NIXIE -> listOf("Animated", "Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.GREEN_LCD -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.CASIO_DIGITAL -> listOf("Date", "Weekday", "Seconds", "Steps", "Heart rate", "Battery")
+        WatchFace.CASIO_WORLD -> listOf("Animated", "Date", "Weekday", "Seconds")
+        WatchFace.EXCEL -> listOf("Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.SNAKE -> listOf("Animated", "Seconds snake", "Date", "Steps", "Heart rate", "Battery", "Step goal")
+        WatchFace.PAC_MAN -> listOf("Animated", "Seconds", "Date", "Steps", "Heart rate", "Battery", "Distance", "Calories")
+        WatchFace.CHRISTMAS -> listOf("Animated", "Date", "Days to Christmas", "Steps", "Heart rate", "Battery")
+        WatchFace.LOFI -> listOf("Animated", "Date", "Heart rate", "Steps", "Step goal")
+        WatchFace.NOKIA -> listOf("Date", "Steps", "Heart rate", "Battery")
+        WatchFace.STARLIT -> listOf("Animated", "Date")
+        WatchFace.DOT_PILLS -> listOf("Animated", "Seconds", "Date", "Heart rate", "Steps", "Step goal", "Distance", "Battery")
+        WatchFace.MECHANICAL -> listOf("Animated", "Hands", "Moving gears", "Date", "Steps", "Heart rate", "Battery")
+        WatchFace.TOURBILLON -> listOf("Animated", "Hands", "Moving gears", "Date")
+        WatchFace.CYLINDER -> listOf("Animated", "Rolling digits", "Moving gears", "Seconds", "Date")
+        WatchFace.MANDALA -> listOf("Animated", "Seconds", "Date")
     }
 
 /** Readable text on top of an accent colour. */

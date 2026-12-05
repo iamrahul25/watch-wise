@@ -3526,5 +3526,6 @@ if __name__ == "__main__":
     orbit()
     particle_sphere()
     import gen_more_faces
-    for build in gen_more_faces.FACES.values():
+    import gen_html_faces
+    for build in [*gen_more_faces.FACES.values(), *gen_html_faces.FACES.values()]:
         build()
